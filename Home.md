@@ -1,0 +1,1 @@
+Mount Shasta Ranch IoT control plane wiki. Pages are being seeded from the repo's wiki-seed/ folder.
