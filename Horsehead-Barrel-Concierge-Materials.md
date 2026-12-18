@@ -1,6 +1,6 @@
 # Horsehead Barrel Concierge — Materials & Components List
 
-Bill of materials and sourcing guide for the **Mount Shasta Ranch B&B Horsehead Barrel Concierge** (see spec draft: `specs/002-horsehead-barrel-concierge/spec.md` in [noetl/iot](https://github.com/noetl/iot)).
+Bill of materials and sourcing guide for the **Mount Shasta Ranch B&B Horsehead Barrel Concierge** (see spec draft: `specs/018-horsehead-barrel-concierge/spec.md` in [noetl/iot](https://github.com/noetl/iot)).
 
 > **Privacy & Safety Rules (Non-Negotiable):**
 > - **NO cameras on the horse head** — ever. Eyes are simple warm-amber/white diffuse LEDs only.
