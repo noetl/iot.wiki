@@ -12,6 +12,7 @@ Ranch bed & breakfast, built on NoETL playbooks, NATS, Home Assistant, Postgres 
 - [[Testing]] — test levels and safety drills
 - [[Spec-Kit Workflow|Spec-Kit-Workflow]] — how features move from idea to playbook
 - [[Safety Runbook|Safety-Runbook]] — propane & water emergency steps
+- [[Horsehead Barrel Concierge Materials|Horsehead-Barrel-Concierge-Materials]] — BOM and sourcing guide for the 1920s lobby concierge station
 
 Source of truth for requirements is the repo (`specs/`); the wiki is the operator/owner-facing guide.
 This wiki was seeded from the repo and is edited directly here (in the web UI or via `noetl/iot.wiki.git`).
