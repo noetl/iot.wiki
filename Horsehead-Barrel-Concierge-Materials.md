@@ -1,80 +1,88 @@
-# Horsehead Barrel Concierge — Materials & Components List
+# Horsehead Barrel Concierge — Materials & Components List (v1)
 
-Bill of materials and sourcing guide for the **Mount Shasta Ranch B&B Horsehead Barrel Concierge** (see spec draft: `specs/018-horsehead-barrel-concierge/spec.md` in [noetl/iot](https://github.com/noetl/iot)).
+Layer one shopping list for the simplified **v1** of the **Mount Shasta Ranch B&B Horsehead Barrel Concierge**: a camera-free, swappable carved horse head on an oak barrel that answers ranch and Mount Shasta questions by voice during a session.
 
-> **Privacy & Safety Rules (Non-Negotiable):**
-> - **NO cameras on the horse head** — ever. Eyes are simple warm-amber/white diffuse LEDs only.
-> - **Front-desk screen stays strictly camera-free** — general ranch/Mount Shasta info and staff pings only (no camera, no ID scanner, no payment reader).
-> - **No raw card data (PAN/CVV)** on local compute or NoETL playbooks — use a PCI-validated P2PE tokenized contactless payment terminal only.
-> - **Public recording disclosure plaque** is required on or beside the barrel before any live voice/check-in recording (California two-party consent / CIPA compliance).
-> - **Owner approval required** before purchasing hardware or deploying to the ranch network.
+- **Feature spec:** `specs/018-horsehead-barrel-concierge/spec.md` in [noetl/iot](https://github.com/noetl/iot)
+- **Physical build spec (layer two):** [`specs/018-horsehead-barrel-concierge/build-spec.md`](https://github.com/noetl/iot/blob/018-horsehead-barrel-concierge/specs/018-horsehead-barrel-concierge/build-spec.md) on branch `018-horsehead-barrel-concierge` (placement, wiring, mic gating, heights, acceptance checks)
+
+All models below are **DRAFT** suggestions. The bill of materials and display size (D-5) and the head mount type (D-4) are owner decisions; nothing is bought before approval.
+
+> **Privacy & Safety Rules (v1, Non-Negotiable):**
+> - **No cameras anywhere** — not in the head, the barrel or the touch display. Camera-less hardware only (covering a camera does not count). LED eyes are simple diffuse LEDs.
+> - **The only microphone is the array in the head**, and it is **unpowered outside a session** (hardware gate plus a "listening" indicator). The touch display and barrel have no mic.
+> - **Public recording disclosure plaque** is required on the wall or a brass upright beside the barrel before any live voice use (California two-party consent / CIPA).
+> - **Owner approval required** before purchasing hardware or making any ranch network change.
 
 ---
 
-## 1. Horsehead Barrel Enclosure & 1920s Found-Object Aesthetic
+## 1. Oak Barrel & 1920s Found-Object Aesthetic
 
 | Component | Suggested Specs & Notes | Where to Buy / Suppliers |
 |---|---|---|
-| **Cylindrical horse head sculpture / carve** | Minimalist, garage-assembled found-object cylinder (~8–10 in diameter, ~12–14 in long) with simple stylized eye cutouts and slit mouth — not realistic, not scary, not human-like. Turned solid wood blank, hollow wooden cylinder, or custom woodcarving. | **Local Siskiyou/Mount Shasta woodworker**, **Etsy** (custom woodcarving / turned hardwood blanks), **Woodcraft**, **Rockler** |
-| **Wooden oak barrel** | Reclaimed full-size or half-size charred oak whiskey/wine barrel (~35 in tall for full barrel so check-in slots sit at comfortable standing height). Hollowed/hinged rear service door for compute board, wiring, and ventilation. | **Oak Barrels Ltd**, **Napa Valley Barrel Co. / California Wine Barrel suppliers**, **Midwest Barrel Co.**, **Local ranch/winery surplus**, **Home Depot / Lowe's** (barrel planters for prototypes) |
-| **Aged brass bands, straps & rivets** | 1/2 in – 1 in flat brass bar stock or thin brass strapping, brass round-head rivets, wood screws, and antique brass patina solution (e.g., Jax Brass Darkener) to match 1920s ranch aesthetic. | **McMaster-Carr** (brass bar/shim stock, rivets, fasteners), **OnlineMetals**, **Ace Hardware**, **Amazon** (patina solutions) |
-| **Patinated copper ears & trim** | 20–24 gauge copper sheet cut and formed into simple riveted ear tabs + optional verdigris/aged patina finish. | **McMaster-Carr** (copper sheet), **OnlineMetals**, **Rio Grande**, **Local metal shop** |
-| **Engraved brass/wood public recording disclosure plaque** | Permanently mounted at eye level on or immediately beside the barrel. Clearly states in legible lettering that lobby voice conversations and self-check-in interactions at the station are recorded (California two-party consent / CIPA notice). | **Etsy** (custom engraved solid brass plaques), **Local trophy / engraving shop**, **PlaqueMaker**, **McMaster-Carr** (blank brass plates for local engraving) |
+| **Wooden oak barrel** | Reclaimed full-size charred oak whiskey/wine barrel (~35 in tall). Keyed rear service door, internal chassis and steel base frame, rear vents, anti-tip restraint (D-10). Size and source are D-6. | **Oak Barrels Ltd**, **California wine barrel suppliers**, **Midwest Barrel Co.**, **Local ranch/winery surplus** |
+| **Aged brass bands, straps & rivets** | 1/2–1 in flat brass strapping, dome-head rivets, antique brass patina (e.g. Jax Brass Darkener). Includes a **perforated brass band** across the head's forehead for the mic ports. | **McMaster-Carr**, **OnlineMetals**, **Ace Hardware**, **Amazon** (patina) |
+| **Patinated copper ears & trim** | 20–24 gauge copper sheet, hemmed edges, riveted ear tabs, optional verdigris finish. | **McMaster-Carr**, **OnlineMetals**, **Rio Grande**, **Local metal shop** |
+| **Recording-disclosure plaque** | Engraved brass/wood, at eye level on the wall or a brass upright beside the barrel. Wording is owner/legal decision D-8. | **Etsy** (engraved brass plaques), **Local trophy/engraving shop**, **PlaqueMaker** |
+| **Unpowered signs & bell** | Emergency-guidance sign ("leave the area and call 911", tactile/Braille text), "if the horse is dark, ring the bell" sign, mechanical counter bell. Real phone numbers go on the sign only, never in git. | **Local engraving/sign shop**, **Amazon** (bell) |
 
 ---
 
-## 2. Eyes, Audio & Compute (Inside Horse Head & Barrel — Camera-Free)
+## 2. Swappable Horse Head (Mic Array + Speaker + LED Eyes)
+
+The head is **carved by a woodworker** and is **modular/swappable** (seasonal heads, refinishing, repair). It holds the mic array, the speaker and the LED eyes, wired through **routed channels** to one keyed connector.
 
 | Component | Suggested Specs & Notes | Where to Buy / Suppliers |
 |---|---|---|
-| **Simple LED eyes (NO CAMERAS)** | Pair of warm amber or warm white diffused 5mm/10mm LEDs or small NeoPixel/WS2812B warm-amber jewel rings behind frosted glass/acrylic diffusers for subtle listening/speaking glow. Zero camera modules or lenses. | **Adafruit** (diffused LEDs, NeoPixel Jewel, frosted acrylic), **SparkFun**, **DigiKey**, **Mouser** |
-| **Far-field microphone array** | USB or I2S far-field mic array with hardware AEC (acoustic echo cancellation) and beamforming so guests can speak naturally in a lobby. Example: **Seeed Studio ReSpeaker USB Mic Array v2.0** or **ReSpeaker 4-Mic Array**. | **Seeed Studio**, **DigiKey**, **Mouser**, **Adafruit**, **Amazon** |
-| **Speaker & small amplifier** | Compact 4 Ω / 8 Ω full-range speaker (3–5 W) mounted behind the mouth slit + small Class-D audio amp (e.g., MAX98357A I2S amp or PAM8302 / USB audio DAC + mini amp). | **Adafruit**, **SparkFun**, **Parts Express**, **DigiKey**, **Mouser** |
-| **Small compute board** | Local edge compute mounted inside the ventilated barrel with UL-listed power supply: **Raspberry Pi 5 (8 GB)** (arm64, matches NVIDIA DGX Spark arm64 builds) or **NVIDIA Jetson Orin Nano** (for faster local STT/TTS) or a compact **x86_64 mini-PC** (matches MS-A2 amd64 builds). | **Adafruit**, **Seeed Studio**, **SparkFun**, **DigiKey**, **Mouser**, **Amazon**, **CanaKit** |
-| **Power & safety hardware** | UL-listed low-voltage DC power supply, surge-protected internal power strip, braided cloth-covered 1920s-style external power cord, strain-relief grommets, and passive/quiet ventilation louvers inside the barrel. | **McMaster-Carr** (grommets, louvers, wire management), **DigiKey**, **Mouser**, **Amazon** (cloth-covered UL cords) |
+| **Carved cylindrical head** | Hollowed turned/laminated hardwood blank, ~8–10 in diameter, ~12–14 in long, lying muzzle-forward. Eyes and a mouth slit only; homemade/garage look, not realistic or scary. Routed wiring channels to the mic pocket, speaker box and eyes (~12 lb target). | **Local Siskiyou/Mount Shasta woodworker**, **Etsy** (custom woodcarving), **Woodcraft**, **Rockler** (blanks) |
+| **Far-field microphone array** (in the head) | USB array, forehead pocket, ports aligned to the brass-band openings. ReSpeaker-class circular or a linear array (chosen at bench test BA-12). The only mic in the station. | **Seeed Studio**, **DigiKey**, **Mouser**, **Adafruit** |
+| **Speaker** (in the head) | 3–5 W full-range 4/8 Ω driver in a sealed box behind the mouth slit; fire-rated baffle (UL 94 V-0 or mineral wool) between speaker and mic. | **Parts Express**, **Adafruit**, **DigiKey** |
+| **LED eyes (NO CAMERAS)** | Warm amber/white diffused LEDs or WS2812B jewels behind frosted acrylic; slow fades only. Optional head "listening" glow on the mic rail. | **Adafruit**, **SparkFun**, **DigiKey** |
+| **Head mount — bayonet** *(candidate, D-4)* | Metal lug ring on the barrel top cross-member; lower and twist ~30–45° to lock; keyed locking pin (staff key). | **McMaster-Carr**, **SendCutSend** (custom ring), **Local metal fabricator** |
+| **Head mount — magnetic** *(candidate, D-4)* | Locating pins plus rated magnets; **needs a keyed retainer as well** (magnets alone won't stop pulling). | **McMaster-Carr**, **K&J Magnetics** |
+| **Keyed low-voltage head connector** | Across the mount: switched mic 5 V, USB 2.0 data (no Pi VBUS), speaker pair, LED 5 V + data, head-present loop, spare pair. Keyed, ground first-make/last-break, head-present breaks first. Pogo pins on arc pads (bayonet) or rated magnetic pogo connector (magnetic). | **DigiKey**, **Mouser** (pogo / magnetic connectors) |
+
+**Mount choice (bayonet vs magnetic) is an open owner decision (D-4).**
 
 ---
 
-## 3. Barrel-Mounted Check-In & Payment Modules (Complete Guest Journey)
-
-> **Owner Approval Required:** Both ID scanning (PII retention/CCPA/CPRA) and payment terminal setup (PCI-DSS / P2PE scope & merchant account) are gated on owner approval before purchase or live use.
+## 3. Barrel Electronics: Compute, Touch Display, Audio, Power
 
 | Component | Suggested Specs & Notes | Where to Buy / Suppliers |
 |---|---|---|
-| **Built-in ID scanner slot / reader** | Dedicated document reader mounted into a recessed bezel in the wooden barrel for self-check-in. **DRAFT hardware choice:** either a **2D PDF417 barcode + optical ID card slot** (driver's licenses) or a **compact passport MRZ + ID optical tray/flatbed reader** (supports both passport booklets and driver's licenses; e.g., **Thales/Gemalto QS1000 / CR100M**, **DESKO PENTA / ICON**, or **Honeywell / Zebra 2D PDF417 kiosk scanner**). Configured for minimal field extraction with zero raw ID image retention by default. | **POSGuys**, **BarcodesInc**, **CDW**, **DigiKey / Mouser** (OEM scan engines), **Thales / DESKO authorized resellers** |
-| **Contactless credit card tap reader (NFC/EMV)** | PCI-validated, P2PE (Point-to-Point Encryption) contactless NFC/EMV payment terminal built into the barrel alongside the ID scanner for check-in balances & incidentals. **DRAFT examples (verify current PCI SSC P2PE listing before purchase):** **Stripe Terminal BBPOS WisePOS E / Reader S700 / Reader M2**, or **Square Reader for Contactless and Chip** (or other PCI P2PE-listed terminal). Only opaque payment intent/reference tokens touch local compute or NoETL playbooks — zero raw PAN/cardholder data. | **Stripe** (Stripe Terminal hardware store), **Square** (Square Shop), **POSGuys**, **CDW** |
-| **Barrel flush-mount bezels & brackets** | Custom wood/brass trim bezels and internal aluminum/steel L-brackets to recess the ID reader and contactless tap pad cleanly into the curved oak barrel staves without exposed fasteners. | **McMaster-Carr** (brackets, brass trim, fasteners), **SendCutSend** (custom laser-cut brass/aluminum bezels), **Local woodworker** |
+| **Raspberry Pi 5 (v1 compute board)** | 8 GB, active cooler, official rechargeable RTC battery (ML-2020), NVMe or power-loss-protected industrial SD, 5 V / 5 A USB-PD supply. Runs the session controller, wake word, intent router and the local NoETL runtime. | **Raspberry Pi approved resellers**, **CanaKit**, **Adafruit**, **DigiKey** |
+| **Small touch display (~5–7 in)** | **Camera-free and mic-free** by model; 7 in proposed (owner confirms, D-5). On the barrel front facet for security-code entry, touch-to-talk (proposed), End, Emergency, and answer text. ≥ 0.75 in touch targets; small brass hood for code privacy. | **Raspberry Pi Touch Display 2** (7 in), **Waveshare**, **Adafruit** |
+| **Output-only DAC + Class-D amp** | No ADC or line-in (no second capture path); in the barrel so the head stays cool; works outside a session for Emergency guidance. | **Adafruit** (MAX98357A), **HiFiBerry**, **SparkFun** |
+| **Mic gate & listening LED parts** | Dead-man load switch on the mic rail (off by default), sensed listening LED by the display. Circuit detail is layer three. | **DigiKey**, **Mouser**, **Adafruit** |
+| **Power & safety hardware** | UL-listed UPS (sealed LiFePO4/VRLA if inside) or listed PSU in a steel power bay, DC fuse block (fuse/PTC per rail), single cloth-covered UL cord with cord grip, strain reliefs, filtered vents, tray temperature sensor. | **McMaster-Carr**, **DigiKey**, **Mouser**, **APC/CyberPower** (UPS), **Amazon** (cloth UL cords) |
 
 ---
 
-## 4. Local-First Voice Assistant & NoETL Orchestration Stack (Software)
+## 4. Software Stack (NoETL Playbooks + Local Voice on the Pi 5)
 
-All runtime workflows and device integrations are implemented as **NoETL playbooks** (`playbooks/`) and subscriptions (`subscriptions/`), verified locally with `noetl run --runtime local` — not a standalone Python daemon.
+All orchestration is **NoETL playbooks** (`playbooks/concierge/`) and subscriptions, verified with `noetl run --runtime local`.
 
-| Layer | Suggested Local-First Open-Source Options | Notes |
+| Layer | Suggested Options | Notes |
 |---|---|---|
-| **Wake word** | **openWakeWord** (e.g., custom ranch wake phrase) | Pre-wake audio buffered in volatile RAM only; never written to disk or transmitted. |
-| **Speech-to-Text (STT)** | **whisper.cpp** or **faster-whisper** (local on Pi 5 / Jetson Orin Nano / ranch edge box) | Keeps lobby audio local-first; works when internet is down. |
-| **Text-to-Speech (TTS)** | **Piper TTS** or **Kokoro TTS** (local neural voices) | Low-latency warm voice without cloud dependency. |
-| **Orchestration & State** | **NoETL playbooks** (`noetl run --runtime local`), NATS JetStream, Home Assistant, Postgres, EHDB | Integrates with `specs/001-device-inventory-topology`, `specs/011-guest-self-registration`, and `specs/013-concierge-robot`. Secrets via `gsm://<GCP_PROJECT>/<secret>` only. |
+| **Voice greeting & ranch info** | NoETL playbooks `horsehead_session` (greeting after the disclosure) and `horsehead_turn` (emergency check, intent router, ranch/Mount Shasta FAQ from the Pi cache, answer); `staff_ping`, `horsehead_kb_sync` on the edge | Reuses the spec 013 knowledge base; no lock/valve/actuation tools. |
+| **Wake word & intent router** | **openWakeWord**; local router step in `horsehead_turn` on the **Pi 5** | Runs only in a session; emergencies decided locally, never waiting on the cloud. |
+| **STT / TTS** | **whisper.cpp** / **faster-whisper**; **Piper** | Local, works when the internet is down. |
+| **Speaker diarization** | Local diarization on the Pi 5, addressed turns only | RAM only, deleted at session end; optional opt-in voice binding (D-2). |
+| **Cloud personality model** | **Grok API (xAI) only**, personality defined by a versioned **system prompt**; no tools, redacted text only (pending D-1) | Key only via `gsm://<GCP_PROJECT>/iot-grok-api-key` (alias `grok_api`); tests use `grok_api_mock`. |
 
 ---
 
-## 5. Front-Desk Screen (Separate Station — Strictly Camera-Free)
+## 5. Front-Desk Screen (Brief — Keep in v1? D-15)
 
-The front-desk screen handles **general ranch & Mount Shasta info, check-in overview, and staff pings ONLY** — no camera, no microphone, no ID scanner, and no payment reader.
-
-| Component | Suggested Specs & Notes | Where to Buy / Suppliers |
-|---|---|---|
-| **Muted / paper-like display** | 10–13 in matte IPS touchscreen or e-ink / low-glare display (no built-in webcam; if a commercial tablet is used, physically select a camera-less industrial/kiosk display panel). | **Waveshare** (matte HDMI/touch panels), **Adafruit**, **DigiKey**, **Mouser**, **E-Ink / Boox / industrial kiosk display suppliers** |
-| **1920s wood frame & aged brass trim** | Simple handcrafted warm wood countertop stand or wall frame with aged brass corner brackets to match the barrel station. | **Local woodworker**, **Etsy**, **McMaster-Carr** (brass corner brackets) |
+Separate camera-free, mic-free display (10–13 in matte panel, warm wood frame with aged brass trim) for general ranch/Mount Shasta info and a "Ping staff" button only — no codes, sessions, ID reader or payment reader. Own UL-listed power and network. Suppliers: **Waveshare**, **Adafruit**, **Local woodworker**.
 
 ---
 
-## 6. Optional Phase 2 — Roaming Concierge (Deferred Pending Owner Approval)
+## 6. Deferred (Future Phase)
 
-Not purchased in Phase 1. Tracked for future planning only after Phase 1 is proven and safety/fire-egress sign-off is granted:
-- Compact knee-high slow-wheeled differential-drive base (camera-free, warm wood & aged brass shell, cliff/obstacle sensors, UL-listed battery pack)
-- Wheeled stair-assist rail with fail-safe power-loss brake and egress-clear parking
-- Two UL-listed battery-swap charging docks (stair base and top landing, thermal cutoff, non-combustible clearance)
-- Suppliers (future): **McMaster-Carr** (rails, rollers, linear hardware), **SparkFun / Pololu / RobotShop** (low-speed motors, encoders, cliff sensors, LiFePO4 battery management), **Local metal fabricator**.
+Not part of v1 — do not buy:
+- **ID scanner** and **contactless payment terminal**, plus their barrel bezels and brackets. If payment is revived it needs a **PCI-validated P2PE terminal** with its own link to the processor and **no raw card data** (PAN/CVV) on the Pi or in NoETL. Each needs its own spec change and owner approval.
+- Roaming concierge: ruled out for v1 and Phase 2 (would need its own spec and safety sign-off).
+
+## 7. Phase 2 Note (Not in v1)
+
+**Headless room nodes** sharing the same playbooks (session, turn, staff ping). Room nodes **with microphones conflict with Constitution Principle III** (no audio in guest rooms/bathrooms) and are blocked unless the owner resolves it via a constitution amendment (D-12); button-only, mic-free nodes are not blocked.
